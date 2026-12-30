@@ -55,8 +55,7 @@ pub struct VerificationManifest {
 pub fn current_utc_iso8601() -> (String, u64) {
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_secs());
 
     let days = (secs / 86_400) as i64;
     let rem = secs % 86_400;
@@ -145,7 +144,7 @@ pub fn build_manifest(
         VerificationStatus::Failed
     };
 
-    let run_id = format!("run-{unix_secs}-{}", &git.head_commit);
+    let run_id = format!("run-{unix_secs}-{}", git.head_commit);
 
     let mut manifest = VerificationManifest {
         schema_version: "1.0".into(),

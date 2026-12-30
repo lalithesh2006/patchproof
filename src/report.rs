@@ -37,24 +37,24 @@ pub fn print_inspect_terminal(
     let mut summary = Table::new();
     summary.load_preset(UTF8_FULL);
     summary.set_content_arrangement(ContentArrangement::Dynamic);
-    summary.set_header(vec!["Metric", "Value"]);
-    summary.add_row(vec![
+    summary.set_header(["Metric", "Value"]);
+    summary.add_row([
         Cell::new("Files changed"),
         Cell::new(git.files.len()),
     ]);
-    summary.add_row(vec![
+    summary.add_row([
         Cell::new("Line churn"),
         Cell::new(format!("+{} / -{}", git.total_insertions, git.total_deletions)),
     ]);
-    summary.add_row(vec![
+    summary.add_row([
         Cell::new("Dependencies modified"),
         Cell::new(analysis.dependency_files.len()),
     ]);
-    summary.add_row(vec![
+    summary.add_row([
         Cell::new("Sensitive files"),
         Cell::new(analysis.sensitive_files.len()),
     ]);
-    summary.add_row(vec![
+    summary.add_row([
         Cell::new("Potential secret findings"),
         Cell::new(security.secret_findings_count).fg(if security.secret_findings_count > 0 {
             Color::Red
@@ -62,7 +62,7 @@ pub fn print_inspect_terminal(
             Color::Green
         }),
     ]);
-    summary.add_row(vec![
+    summary.add_row([
         Cell::new("Change risk level"),
         Cell::new(format!("{:?}", analysis.risk_level)).fg(match analysis.risk_level {
             crate::change_analyzer::RiskLevel::High => Color::Red,
@@ -77,9 +77,9 @@ pub fn print_inspect_terminal(
         let mut files_tbl = Table::new();
         files_tbl.load_preset(UTF8_FULL);
         files_tbl.set_content_arrangement(ContentArrangement::Dynamic);
-        files_tbl.set_header(vec!["Kind", "Path", "Lines", "Boundary"]);
+        files_tbl.set_header(["Kind", "Path", "Lines", "Boundary"]);
         for f in &git.files {
-            files_tbl.add_row(vec![
+            files_tbl.add_row([
                 Cell::new(format!("{:?}", f.kind)),
                 Cell::new(&f.path),
                 Cell::new(format!("+{} / -{}", f.insertions, f.deletions)),
@@ -117,7 +117,7 @@ pub fn print_verify_summary(manifest: &VerificationManifest, report_path: &str) 
     let mut table = Table::new();
     table.load_preset(UTF8_FULL);
     table.set_content_arrangement(ContentArrangement::Dynamic);
-    table.set_header(vec!["Metric", "Value"]);
+    table.set_header(["Metric", "Value"]);
 
     let checks_passed = manifest.checks.iter().filter(|c| c.passed).count();
     let checks_failed = manifest.checks.len().saturating_sub(checks_passed);
@@ -125,19 +125,19 @@ pub fn print_verify_summary(manifest: &VerificationManifest, report_path: &str) 
     let parsed_failed: usize = manifest.checks.iter().filter_map(|c| c.tests_failed).sum();
     let has_test_counts = manifest.checks.iter().any(|c| c.tests_passed.is_some());
 
-    table.add_row(vec![
+    table.add_row([
         Cell::new("Files changed"),
         Cell::new(manifest.git.files.len()),
     ]);
-    table.add_row(vec![
+    table.add_row([
         Cell::new("Dependencies modified"),
         Cell::new(manifest.analysis.dependency_files.len()),
     ]);
-    table.add_row(vec![
+    table.add_row([
         Cell::new("Checks executed"),
         Cell::new(manifest.checks.len()),
     ]);
-    table.add_row(vec![
+    table.add_row([
         Cell::new("Checks passed / failed"),
         Cell::new(format!("{checks_passed} / {checks_failed}")).fg(if checks_failed == 0 {
             Color::Green
@@ -146,12 +146,12 @@ pub fn print_verify_summary(manifest: &VerificationManifest, report_path: &str) 
         }),
     ]);
     if has_test_counts {
-        table.add_row(vec![
+        table.add_row([
             Cell::new("Parsed unit tests (pass / fail)"),
             Cell::new(format!("{parsed_passed} / {parsed_failed}")),
         ]);
     }
-    table.add_row(vec![
+    table.add_row([
         Cell::new("Secret findings"),
         Cell::new(manifest.security.secret_findings_count).fg(
             if manifest.security.secret_findings_count == 0 {
@@ -161,7 +161,7 @@ pub fn print_verify_summary(manifest: &VerificationManifest, report_path: &str) 
             },
         ),
     ]);
-    table.add_row(vec![
+    table.add_row([
         Cell::new("Evidence BLAKE3"),
         Cell::new(&manifest.manifest_blake3[..16.min(manifest.manifest_blake3.len())]),
     ]);

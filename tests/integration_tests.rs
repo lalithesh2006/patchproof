@@ -204,5 +204,5 @@ timeout_seconds = 1
 
     let evidence_raw = fs::read_to_string(repo.path().join("patchproof/evidence.json")).unwrap();
     let parsed: serde_json::Value = serde_json::from_str(&evidence_raw).unwrap();
-    assert_eq!(parsed["checks"][0]["timed_out"], true);
+    assert_eq!(parsed["checks"][0]["timed_out"].as_bool(), Some(true));
 }

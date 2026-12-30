@@ -133,11 +133,9 @@ pub fn inspect_repository(
 
     // Collect numstat from both unstaged and staged changes
     let mut numstat = BTreeMap::new();
-    for args in [
-        vec!["diff", "--numstat"],
-        vec!["diff", "--cached", "--numstat"],
-    ] {
-        if let Ok(out) = run_git(repo_root, &args) {
+    let diff_cmds: [&[&str]; 2] = [&["diff", "--numstat"], &["diff", "--cached", "--numstat"]];
+    for args in diff_cmds {
+        if let Ok(out) = run_git(repo_root, args) {
             for (k, (ins, del)) in parse_numstat(&out) {
                 let e = numstat.entry(k).or_insert((0, 0));
                 e.0 += ins;
@@ -180,7 +178,8 @@ pub fn inspect_repository(
         let (path, old_path) = if x == 'R' || x == 'C' || y == 'R' || y == 'C' {
             let orig = tokens
                 .get(i + 1)
-                .map(|s| normalize_path(s))
+                .copied()
+                .map(normalize_path)
                 .filter(|s| !s.is_empty());
             i += 2;
             (path_part, orig)

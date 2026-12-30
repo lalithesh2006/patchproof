@@ -204,10 +204,10 @@ pub fn execute_single_check(
 
     let (stdout, stdout_truncated) = stdout_handle
         .and_then(|h| h.join().ok())
-        .unwrap_or_else(|| (String::new(), false));
+        .unwrap_or_default();
     let (mut stderr, stderr_truncated) = stderr_handle
         .and_then(|h| h.join().ok())
-        .unwrap_or_else(|| (String::new(), false));
+        .unwrap_or_default();
 
     if timed_out {
         if !stderr.is_empty() {
