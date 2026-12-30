@@ -1,0 +1,32 @@
+[package]
+name = "patchproof"
+version = "0.1.0"
+edition = "2021"
+authors = ["lalithesh2006"]
+description = "A Rust-powered, local-first code change verification and evidence generation engine for developers and AI coding agents."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/lalithesh2006/patchproof"
+homepage = "https://github.com/lalithesh2006/patchproof"
+keywords = ["git", "verification", "security", "cli", "devtools"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1"
+blake3 = "1"
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+comfy-table = "7"
+indicatif = "0.17"
+rayon = "1"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+tempfile = "3"

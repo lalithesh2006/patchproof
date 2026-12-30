@@ -1,0 +1,6 @@
+/target
+/patchproof
+.DS_Store
+Thumbs.db
+*.swp
+.env

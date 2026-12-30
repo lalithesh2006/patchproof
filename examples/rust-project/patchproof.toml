@@ -1,0 +1,27 @@
+[project]
+name = "example-rust-project"
+allowed_paths = ["src/", "tests/", "Cargo.toml", "Cargo.lock"]
+
+[git]
+base = "HEAD"
+
+[checks.build]
+enabled = true
+command = "cargo check"
+
+[checks.tests]
+enabled = true
+command = "cargo test"
+
+[checks.lint]
+enabled = true
+command = "cargo clippy --all-targets -- -D warnings"
+
+[security]
+secret_detection = true
+dependency_inspection = true
+fail_on_secrets = true
+
+[execution]
+timeout_seconds = 120
+parallel = false

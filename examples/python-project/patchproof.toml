@@ -1,0 +1,22 @@
+[project]
+name = "example-python-project"
+
+[git]
+base = "HEAD"
+
+[checks.tests]
+enabled = true
+command = "pytest"
+
+[checks.lint]
+enabled = true
+command = "ruff check ."
+
+[security]
+secret_detection = true
+dependency_inspection = true
+fail_on_secrets = true
+
+[execution]
+timeout_seconds = 120
+parallel = false

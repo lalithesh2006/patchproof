@@ -1,0 +1,26 @@
+[project]
+name = "example-node-project"
+
+[git]
+base = "HEAD"
+
+[checks.build]
+enabled = true
+command = "npm run build"
+
+[checks.tests]
+enabled = true
+command = "npm test"
+
+[checks.lint]
+enabled = true
+command = "npm run lint"
+
+[security]
+secret_detection = true
+dependency_inspection = true
+fail_on_secrets = true
+
+[execution]
+timeout_seconds = 120
+parallel = false
