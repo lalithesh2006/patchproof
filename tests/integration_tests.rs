@@ -56,7 +56,7 @@ command = "echo build-ok"
 
 [checks.tests]
 enabled = true
-command = "echo test result: ok. 3 passed; 0 failed;"
+command = "echo 'test result: ok. 3 passed; 0 failed;'"
 
 [security]
 secret_detection = true
