@@ -70,14 +70,12 @@ parallel = false
     fs::write(repo.path().join("patchproof.toml"), cfg).unwrap();
     fs::write(repo.path().join("app.rs"), "fn main() {}\n").unwrap();
 
-    // Verify requires --yes in non-interactive mode
     patchproof_cmd()
         .current_dir(repo.path())
         .arg("verify")
         .assert()
         .failure();
 
-    // Verify with --yes succeeds and generates BLAKE3 evidence + reports
     let output = patchproof_cmd()
         .current_dir(repo.path())
         .args(["verify", "--yes"])
